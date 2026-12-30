@@ -50,7 +50,7 @@ const steps: Step[] = [
     text: 'M-Pesa sends a prompt to their phone, and cards work too. We keep a record of every attempt. When a customer says the money has left their account, you can look it up while they’re still on the line.',
     picture: {
       src: '/work/find-a-payment.webp',
-      alt: 'A search box in Brixa that finds a payment by receipt number, M-Pesa code or name',
+      alt: 'A search box in Brixa HMIS that finds a payment by receipt number, M-Pesa code or name',
       width: 422,
       height: 305,
     },
@@ -62,7 +62,7 @@ const steps: Step[] = [
     text: 'Bookings and payments arrive in one place, on screens made for the person using them. At closing time the day’s takings are already added up, with M-Pesa, cash and card shown apart.',
     picture: {
       src: '/work/takings.webp',
-      alt: 'A takings report in Brixa, with sample amounts for M-Pesa, cash, card and bank',
+      alt: 'A takings report in Brixa HMIS, with sample amounts for M-Pesa, cash, card and bank',
       width: 1366,
       height: 768,
     },
@@ -117,10 +117,10 @@ export default function ServicesPage() {
           <div className="mt-8 max-w-[58ch] text-xl leading-relaxed">
             <p>
               We also build software for the work itself. School office keeps
-              fees, marks and report cards together. Brixa follows a patient
-              from the front desk to the cashier. TourOps runs the back office
-              of a tour company. If your trade has its own way of doing things,
-              the software should follow it.
+              fees, marks and report cards together. Brixa HMIS follows a
+              patient from the front desk to the cashier. TourOps runs the back
+              office of a tour company. If your trade has its own way of doing
+              things, the software should follow it.
             </p>
             <Link
               href="/work"

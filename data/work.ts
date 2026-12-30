@@ -64,12 +64,12 @@ export const footloose = {
 } satisfies Project & { phonePicture: Picture }
 
 export const brixa: Project = {
-  name: 'Brixa',
+  name: 'Brixa HMIS',
   summary:
     'Hospital software that follows a patient from the front desk to the lab, the pharmacy and the cashier.',
   picture: {
     src: '/work/brixa.webp',
-    alt: 'Brixa’s screen for a doctor reviewing lab results, filled with sample data',
+    alt: 'A doctor’s screen in Brixa HMIS for reviewing lab results, filled with sample data',
     width: 1366,
     height: 768,
   },
