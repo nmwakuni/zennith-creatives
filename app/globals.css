@@ -4,88 +4,31 @@
 
 @layer base {
   :root {
-    --font-inter: 'Inter Variable', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-  }
-
-  * {
-    @apply border-neutral-800;
+    /* Midday, until lib/sun.ts sets these for the time in Mombasa. */
+    --ground: rgb(120 194 235);
+    --ink: rgb(14 18 48);
+    --shade: rgb(90 145 183);
+    --light: 1;
+    --sx: 0;
+    --sy: 0;
   }
 
   body {
-    @apply bg-bg-black text-text-white font-sans;
-    background-image: url('/noise.svg');
-    background-repeat: repeat;
-  }
-
-  /* Smooth scrolling */
-  html.lenis {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
-    overscroll-behavior: contain;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
-  }
-
-  .lenis.lenis-scrolling iframe {
-    pointer-events: none;
+    @apply bg-white font-sans;
+    color: #0e1230;
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  /* Custom gradient text */
-  .gradient-text {
-    @apply bg-gradient-primary bg-clip-text text-transparent;
-  }
-
-  /* Glassmorphism */
-  .glass {
-    background: rgba(10, 10, 10, 0.6);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
-  /* Magnetic button effect */
-  .magnetic {
-    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  /* Hide scrollbar but keep functionality */
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Custom selection */
 ::selection {
-  background-color: rgba(0, 212, 255, 0.3);
+  background-color: #0e1230;
   color: #ffffff;
 }
 
-/* Focus visible styles */
 *:focus-visible {
-  outline: 2px solid #00d4ff;
-  outline-offset: 2px;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

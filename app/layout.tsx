@@ -1,15 +1,19 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Bowlby_One, Schibsted_Grotesk } from 'next/font/google'
 import './globals.css'
-import { SITE_CONFIG } from '@/lib/constants'
-import { SmoothScroll } from '@/components/common/SmoothScroll'
-import { Header } from '@/components/navigation/Header'
-import { Footer } from '@/components/navigation/Footer'
+import { SITE_CONFIG, STUDIO } from '@/lib/constants'
+import { skyAt } from '@/lib/sun'
+import { cn } from '@/lib/utils'
 
-const inter = Inter({
+const display = Bowlby_One({
+  weight: '400',
   subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
+  variable: '--font-display',
+})
+
+const text = Schibsted_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-text',
 })
 
 export const metadata: Metadata = {
@@ -18,53 +22,17 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description: SITE_CONFIG.description,
-  keywords: [
-    'web design',
-    'web development',
-    'agency',
-    'creative',
-    'digital',
-    'UI/UX',
-    'branding',
-  ],
-  authors: [{ name: SITE_CONFIG.name }],
-  creator: SITE_CONFIG.name,
   metadataBase: new URL(SITE_CONFIG.url),
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: SITE_CONFIG.url,
+    locale: 'en_KE',
     siteName: SITE_CONFIG.name,
-    title: SITE_CONFIG.name,
-    description: SITE_CONFIG.description,
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: SITE_CONFIG.name,
-      },
-    ],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: SITE_CONFIG.name,
-    description: SITE_CONFIG.description,
-    images: ['/og-image.jpg'],
-    creator: '@zennithcreatives',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  twitter: { card: 'summary_large_image' },
 }
+
+// Colours the page for the time in Mombasa before it is first painted.
+const skyScript = `(function(){var v=(${skyAt.toString()})(Date.now(),${STUDIO.latitude},${STUDIO.longitude}).vars;for(var k in v)document.documentElement.style.setProperty(k,v[k])})()`
 
 export default function RootLayout({
   children,
@@ -72,13 +40,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html
+      lang="en"
+      className={cn(display.variable, text.variable)}
+      suppressHydrationWarning
+    >
       <body className="antialiased">
-        <SmoothScroll>
-          <Header />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
-        </SmoothScroll>
+        <script dangerouslySetInnerHTML={{ __html: skyScript }} />
+        {children}
       </body>
     </html>
   )

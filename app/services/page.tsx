@@ -1,194 +1,137 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import {
-  Code2,
-  Sparkles,
-  Smartphone,
-  Palette,
-  ShoppingCart,
-  TrendingUp,
-  Check,
-} from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SERVICES } from '@/lib/constants'
-import { slideUp, staggerContainer } from '@/lib/animations'
+import { CastPicture } from '@/components/site/CastPicture'
+import { PageTop } from '@/components/site/PageTop'
+import { SiteFooter } from '@/components/site/SiteFooter'
+import { footloose, type Picture } from '@/data/work'
+import { cn } from '@/lib/utils'
 
-const iconMap = {
-  Code2,
-  Sparkles,
-  Smartphone,
-  Palette,
-  ShoppingCart,
-  TrendingUp,
+export const metadata: Metadata = {
+  title: 'What we do',
+  description:
+    'The site your customers find, the booking they make, the M-Pesa or card payment, and the screens your team uses afterwards.',
 }
 
-const serviceDetails = [
+interface Step {
+  title: string
+  text: string
+  picture: Picture
+  /** How wide the picture gets, as a Tailwind class and an image size hint. */
+  width: string
+  sizes: string
+}
+
+const steps: Step[] = [
   {
-    ...SERVICES[0],
-    features: [
-      'Responsive Web Design',
-      'Custom Development',
-      'Performance Optimization',
-      'SEO Best Practices',
-      'Progressive Web Apps',
-    ],
+    title: 'Someone finds you',
+    text: 'They’re probably on a phone. We build a site that shows what you sell and says what it costs, and lets people narrow it down by price or length instead of scrolling through everything.',
+    picture: {
+      ...footloose.phonePicture,
+      src: '/work/footloose-tour-phone.webp',
+      alt: 'A camel safari on the Footloose Adventures site, on a phone',
+    },
+    width: 'max-w-[300px]',
+    sizes: '300px',
   },
   {
-    ...SERVICES[1],
-    features: [
-      'Brand Strategy',
-      'Logo Design',
-      'Brand Guidelines',
-      'Visual Identity',
-      'Marketing Collateral',
-    ],
+    title: 'They book',
+    text: 'The price adds up while they choose, so there’s nothing to work out and nothing to argue about later. When a date is taken, nobody else can book it.',
+    picture: {
+      src: '/work/booking-panel.webp',
+      alt: 'The booking panel on Horizon Hunt Safaris, showing the number of people, the price each and the total',
+      width: 592,
+      height: 764,
+    },
+    width: 'max-w-[400px]',
+    sizes: '400px',
   },
   {
-    ...SERVICES[2],
-    features: [
-      'iOS & Android Apps',
-      'Cross-platform Development',
-      'App Store Optimization',
-      'Push Notifications',
-      'In-app Analytics',
-    ],
+    title: 'They pay',
+    text: 'M-Pesa sends a prompt to their phone, and cards work too. We keep a record of every attempt. When a customer says the money has left their account, you can look it up while they’re still on the line.',
+    picture: {
+      src: '/work/find-a-payment.webp',
+      alt: 'A search box in Brixa that finds a payment by receipt number, M-Pesa code or name',
+      width: 422,
+      height: 305,
+    },
+    width: 'max-w-[422px]',
+    sizes: '422px',
   },
   {
-    ...SERVICES[3],
-    features: [
-      'User Research',
-      'Wireframing & Prototyping',
-      'User Testing',
-      'Design Systems',
-      'Interaction Design',
-    ],
-  },
-  {
-    ...SERVICES[4],
-    features: [
-      'Custom E-commerce Platforms',
-      'Payment Integration',
-      'Inventory Management',
-      'Shopping Cart Optimization',
-      'Conversion Rate Optimization',
-    ],
-  },
-  {
-    ...SERVICES[5],
-    features: [
-      'Digital Strategy',
-      'Social Media Marketing',
-      'Content Marketing',
-      'Email Campaigns',
-      'Analytics & Reporting',
-    ],
+    title: 'Your team takes it from there',
+    text: 'Bookings and payments arrive in one place, on screens made for the person using them. At closing time the day’s takings are already added up, with M-Pesa, cash and card shown apart.',
+    picture: {
+      src: '/work/takings.webp',
+      alt: 'A takings report in Brixa, with sample amounts for M-Pesa, cash, card and bank',
+      width: 1366,
+      height: 768,
+    },
+    width: 'max-w-[760px]',
+    sizes: '(min-width: 1024px) 760px, 100vw',
   },
 ]
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen pt-32 pb-20">
-      <div className="container mx-auto px-6">
-        {/* Page Header */}
-        <motion.div
-          className="max-w-4xl mx-auto text-center mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+    <>
+      <main>
+        <PageTop
+          // The invisible joiner keeps “M-Pesa” on one line.
+          title={'From the first click to the M-\u2060Pesa receipt.'}
+          titleClassName="max-w-[17ch]"
         >
-          <h1 className="text-6xl md:text-7xl font-black mb-6 tracking-tight">
-            Our <span className="gradient-text">Services</span>
-          </h1>
-          <p className="text-xl text-text-gray leading-relaxed">
-            Comprehensive digital solutions designed to elevate your brand and
-            drive measurable growth.
+          <p className="mt-12 max-w-[46ch] text-xl leading-snug sm:text-2xl sm:leading-snug">
+            We build everything a booking passes through. Take all of it, or
+            just the part you’re missing.
           </p>
-        </motion.div>
+        </PageTop>
 
-        {/* Services Grid */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32"
-          variants={staggerContainer}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true }}
-        >
-          {serviceDetails.map((service) => {
-            const Icon = iconMap[service.icon as keyof typeof iconMap]
-
-            return (
-              <motion.div
-                key={service.id}
-                variants={slideUp}
-                className="group relative p-8 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl hover:border-primary-blue/50 transition-all duration-500"
-              >
-                {/* Icon */}
-                <motion.div
-                  className="w-16 h-16 mb-6 rounded-xl bg-gradient-primary flex items-center justify-center"
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Icon size={32} className="text-white" />
-                </motion.div>
-
-                {/* Title & Description */}
-                <h3 className="text-2xl font-bold mb-3 group-hover:text-primary-blue transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-text-gray leading-relaxed mb-6">
-                  {service.description}
-                </p>
-
-                {/* Features List */}
-                {service.features && (
-                  <ul className="space-y-3">
-                    {service.features.map((feature, index) => (
-                      <li
-                        key={index}
-                        className="flex items-center gap-3 text-sm text-text-gray"
-                      >
-                        <Check
-                          size={16}
-                          className="text-secondary-green flex-shrink-0"
-                        />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {/* Hover Effect */}
-                <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-500" />
-              </motion.div>
-            )
-          })}
-        </motion.div>
-
-        {/* CTA Section */}
-        <motion.div
-          className="max-w-4xl mx-auto text-center p-12 bg-gradient-to-r from-primary-blue/10 to-primary-violet/10 rounded-2xl border border-white/10"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Ready to start your project?
-          </h2>
-          <p className="text-lg text-text-gray mb-8">
-            Let's collaborate to create something extraordinary together.
-          </p>
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-primary text-white text-lg font-semibold rounded-full hover:shadow-2xl hover:shadow-primary-blue/50 transition-shadow"
+        <ol className="grid gap-y-28 overflow-hidden px-5 py-28 sm:px-10 lg:gap-y-40 lg:px-14 lg:py-44">
+          {steps.map((step) => (
+            <li
+              key={step.title}
+              className="grid items-center gap-x-20 gap-y-12 lg:grid-cols-[5fr_6fr]"
             >
-              Get in Touch
+              <div>
+                <h2 className="max-w-[14ch] text-balance font-display text-[clamp(2.1rem,4.4vw,4.2rem)] leading-[1.02] [word-spacing:-0.1em]">
+                  {step.title}
+                </h2>
+                <p className="mt-7 max-w-[44ch] text-xl leading-relaxed">
+                  {step.text}
+                </p>
+              </div>
+              <CastPicture
+                picture={step.picture}
+                sizes={step.sizes}
+                outlined
+                className={cn('w-full [--height:8px]', step.width)}
+              />
+            </li>
+          ))}
+        </ol>
+
+        <section className="px-5 pb-28 sm:px-10 lg:px-14 lg:pb-44">
+          <h2 className="max-w-[20ch] text-balance font-display text-[clamp(1.9rem,3.4vw,3.2rem)] leading-[1.05] [word-spacing:-0.1em]">
+            Not everyone sells by the booking.
+          </h2>
+          <div className="mt-8 max-w-[58ch] text-xl leading-relaxed">
+            <p>
+              We also build software for the work itself. School office keeps
+              fees, marks and report cards together. Brixa follows a patient
+              from the front desk to the cashier. TourOps runs the back office
+              of a tour company. If your trade has its own way of doing things,
+              the software should follow it.
+            </p>
+            <Link
+              href="/work"
+              className="mt-6 inline-block py-1 font-medium underline decoration-2 underline-offset-4 hover:decoration-4"
+            >
+              See all our work
             </Link>
-          </motion.div>
-        </motion.div>
-      </div>
-    </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   )
 }

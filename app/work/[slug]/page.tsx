@@ -1,183 +1,152 @@
-import { notFound } from 'next/navigation'
-import { motion } from 'framer-motion'
-import { ArrowLeft, ExternalLink } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import { projects } from '@/data/projects'
+import { notFound } from 'next/navigation'
+import { CastPicture } from '@/components/site/CastPicture'
+import { PageTop } from '@/components/site/PageTop'
+import { SiteFooter } from '@/components/site/SiteFooter'
+import styles from '@/components/site/sky.module.css'
+import { caseStudies } from '@/data/work'
+import { cn } from '@/lib/utils'
 
-export async function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }))
+interface PageProps {
+  params: Promise<{ slug: string }>
 }
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const project = projects.find((p) => p.slug === params.slug)
+const findStudy = (slug: string) =>
+  caseStudies.find((study) => study.project.slug === slug)
 
-  if (!project) {
-    notFound()
-  }
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return caseStudies.map((study) => ({ slug: study.project.slug }))
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const study = findStudy((await params).slug)
+  return study
+    ? { title: study.project.name, description: study.intro }
+    : {}
+}
+
+export default async function CaseStudyPage({ params }: PageProps) {
+  const study = findStudy((await params).slug)
+  if (!study) notFound()
+
+  const { project, intro, parts } = study
+  const other = caseStudies.find((s) => s !== study)
 
   return (
-    <div className="min-h-screen pt-32 pb-20">
-      <div className="container mx-auto px-6">
-        {/* Back Button */}
-        <Link
-          href="/work"
-          className="inline-flex items-center gap-2 text-text-muted hover:text-text-white transition-colors mb-12"
-        >
-          <ArrowLeft size={20} />
-          Back to Work
-        </Link>
-
-        {/* Hero Section */}
-        <div className="mb-20">
-          <div className="max-w-4xl mb-12">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="px-4 py-1.5 bg-white/10 text-sm font-semibold text-primary-blue uppercase tracking-wider rounded-full">
-                {project.category}
-              </span>
-              <span className="text-text-muted">{project.year}</span>
-            </div>
-
-            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight">
-              {project.title}
-            </h1>
-
-            <p className="text-xl text-text-gray leading-relaxed">
-              {project.shortDescription}
+    <>
+      <main>
+        <PageTop title={project.name} className="pb-0 lg:pb-0">
+          <div className="mt-12 flex flex-wrap items-end justify-between gap-x-16 gap-y-10">
+            <p className="max-w-[46ch] text-xl leading-snug sm:text-2xl sm:leading-snug">
+              {intro}
             </p>
-          </div>
-
-          {/* Hero Image */}
-          <div className="relative aspect-[21/9] bg-gradient-to-br from-primary-blue/20 to-primary-violet/20 rounded-2xl overflow-hidden">
-            {/* Placeholder for hero image */}
-          </div>
-        </div>
-
-        {/* Project Info */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-20 pb-20 border-b border-white/10">
-          <div>
-            <h3 className="text-sm font-semibold text-text-muted uppercase tracking-wider mb-3">
-              Client
-            </h3>
-            <p className="text-lg font-semibold">{project.client}</p>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-text-muted uppercase tracking-wider mb-3">
-              Year
-            </h3>
-            <p className="text-lg font-semibold">{project.year}</p>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-text-muted uppercase tracking-wider mb-3">
-              Services
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {project.services.map((service) => (
-                <span
-                  key={service}
-                  className="text-sm px-2 py-1 bg-white/5 rounded text-text-white"
-                >
-                  {service}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-text-muted uppercase tracking-wider mb-3">
-              Tech Stack
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-sm px-2 py-1 bg-white/5 rounded text-text-white"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Challenge & Solution */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
-          <div>
-            <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
-            <p className="text-lg text-text-gray leading-relaxed">
-              {project.challenge}
-            </p>
-          </div>
-
-          <div>
-            <h2 className="text-3xl font-bold mb-6">The Solution</h2>
-            <p className="text-lg text-text-gray leading-relaxed">
-              {project.solution}
-            </p>
-          </div>
-        </div>
-
-        {/* Results */}
-        <div className="mb-20">
-          <h2 className="text-3xl font-bold mb-12 text-center">The Results</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {project.results.map((result, index) => (
-              <div
-                key={index}
-                className="text-center p-8 bg-white/5 rounded-2xl border border-white/10"
-              >
-                <div className="text-5xl font-black gradient-text mb-3">
-                  {result.value}
-                </div>
-                <div className="text-lg font-semibold mb-2">{result.metric}</div>
-                <div className="text-sm text-text-muted">
-                  {result.description}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Testimonial */}
-        {project.testimonial && (
-          <div className="mb-20 max-w-4xl mx-auto">
-            <div className="p-12 bg-white/5 rounded-2xl border border-white/10">
-              <p className="text-2xl text-text-gray mb-8 leading-relaxed">
-                "{project.testimonial.text}"
-              </p>
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-full bg-gradient-primary" />
-                <div>
-                  <div className="font-semibold text-lg">
-                    {project.testimonial.author}
-                  </div>
-                  <div className="text-text-muted">
-                    {project.testimonial.role}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Live Link */}
-        {project.liveUrl && (
-          <div className="text-center">
             <a
-              href={project.liveUrl}
+              href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-primary text-white text-lg font-semibold rounded-full hover:shadow-2xl hover:shadow-primary-blue/50 transition-shadow"
+              className={cn(styles.button, 'text-xl font-medium')}
             >
-              Visit Live Site
-              <ExternalLink size={20} />
+              Visit {project.domain}
             </a>
           </div>
-        )}
-      </div>
-    </div>
+          {/* The screenshots stand on the edge of the sky. */}
+          <div className="mt-20 grid grid-cols-[1fr_24%] items-end gap-3 [--height:6px] sm:gap-6 lg:mt-28 lg:grid-cols-[1fr_21%] lg:gap-10 lg:[--height:9px]">
+            <CastPicture
+              picture={project.picture}
+              sizes="(min-width: 1024px) 74vw, 72vw"
+              priority
+            />
+            <CastPicture
+              picture={project.phonePicture}
+              sizes="(min-width: 1024px) 20vw, 24vw"
+              priority
+            />
+          </div>
+        </PageTop>
+
+        <div className="grid gap-y-28 overflow-hidden px-5 py-28 sm:px-10 lg:gap-y-44 lg:px-14 lg:py-44">
+          {parts.map((part) => {
+            const isPhone =
+              part.picture && part.picture.height > part.picture.width
+            return (
+              <section
+                key={part.title}
+                className={cn(
+                  'grid items-center gap-x-20 gap-y-12',
+                  isPhone && 'lg:grid-cols-[1fr_320px] lg:pr-[8vw]',
+                  part.picture && !isPhone && 'lg:grid-cols-[4fr_7fr]',
+                  !part.picture && 'gap-y-4 lg:grid-cols-2'
+                )}
+              >
+                {part.picture ? (
+                  <>
+                    <div>
+                      <PartTitle>{part.title}</PartTitle>
+                      <PartText className="mt-6">{part.text}</PartText>
+                    </div>
+                    <CastPicture
+                      picture={part.picture}
+                      sizes={
+                        isPhone ? '320px' : '(min-width: 1024px) 60vw, 100vw'
+                      }
+                      outlined
+                      className={cn(
+                        '[--height:8px]',
+                        isPhone && 'mx-auto w-[min(320px,75vw)]'
+                      )}
+                    />
+                  </>
+                ) : (
+                  <>
+                    <PartTitle>{part.title}</PartTitle>
+                    <PartText>{part.text}</PartText>
+                  </>
+                )}
+              </section>
+            )
+          })}
+
+          {other && (
+            <p className="text-xl">
+              Next:{' '}
+              <Link
+                href={`/work/${other.project.slug}`}
+                className="font-medium underline decoration-2 underline-offset-4 hover:decoration-4"
+              >
+                {other.project.name}
+              </Link>
+            </p>
+          )}
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  )
+}
+
+function PartTitle({ children }: { children: string }) {
+  return (
+    <h2 className="max-w-[16ch] text-balance font-display text-[clamp(1.9rem,3.4vw,3.2rem)] leading-[1.05] [word-spacing:-0.1em]">
+      {children}
+    </h2>
+  )
+}
+
+function PartText({
+  children,
+  className,
+}: {
+  children: string
+  className?: string
+}) {
+  return (
+    <p className={cn('max-w-[46ch] text-xl leading-relaxed', className)}>
+      {children}
+    </p>
   )
 }
