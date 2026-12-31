@@ -110,7 +110,8 @@ export function SkyHero() {
       <div className="grid items-end gap-10 lg:grid-cols-2 lg:gap-24">
         <p className="max-w-[36ch] text-balance text-xl leading-snug sm:text-2xl sm:leading-snug">
           Websites and software, designed and built in Mombasa. Two safari
-          companies run on sites we made, and six more projects are on the way.
+          companies and a hospital run on what we made, and five more projects
+          are on the way.
         </p>
 
         <div className="w-full max-w-md lg:justify-self-end">

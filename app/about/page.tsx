@@ -40,9 +40,9 @@ export default function AboutPage() {
           <div className="grid max-w-[38em] gap-y-[1.2em]">
             <p>
               Zennith Creatives designs and builds websites and software. Two
-              safari companies run on sites we made, and we’re building six more
-              projects for hospitals, schools, tour companies, hosts and job
-              seekers.
+              safari companies and a hospital run on what we made, and we’re
+              building five more projects for schools, tour companies, hosts and
+              job seekers.
             </p>
             <p>
               We like work where a mistake costs somebody money or time: a room

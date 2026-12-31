@@ -8,10 +8,12 @@ export interface Picture {
 export interface Project {
   name: string
   summary: string
-  /** Only projects that are live have these. */
+  /** Only projects that are live, and that anyone can open, have these. */
   slug?: string
   url?: string
   domain?: string
+  /** Who uses it, for one that is live but has nothing for the public to open. */
+  inUse?: string
   picture?: Picture
 }
 
@@ -67,6 +69,8 @@ export const brixa: Project = {
   name: 'Brixa HMIS',
   summary:
     'Hospital software that follows a patient from the front desk to the lab, the pharmacy and the cashier.',
+  // Its address is a sign-in page for the hospital's staff, so it is not linked.
+  inUse: 'In use at a hospital',
   picture: {
     src: '/work/brixa.webp',
     alt: 'A doctor’s screen in Brixa HMIS for reviewing lab results, filled with sample data',
@@ -102,7 +106,8 @@ const tourOps: Project = {
   summary: 'Back-office software for companies that run tours.',
 }
 
-export const liveWork = [horizonHunt, footloose]
+/** The live ones that anyone can open. Brixa HMIS is live too, and has no link. */
+export const liveSites = [horizonHunt, footloose]
 
 /** Shown on the home page as text, because there are no screenshots yet. */
 export const upcomingWork = [

@@ -12,8 +12,8 @@ shadows fall. A slider on the home page moves it through the day.
 | Address | What is there |
 | --- | --- |
 | `/` | Who we are, and a selection of our work |
-| `/work` | Every project, grouped by trade. The live ones have links, and the rest say "Still being built" |
-| `/work/horizon-hunt-safaris`, `/work/footloose-adventures` | A closer look at each live project |
+| `/work` | Every project, grouped by trade. The live ones have links, or say who uses them, and the rest say "Still being built" |
+| `/work/horizon-hunt-safaris`, `/work/footloose-adventures` | A closer look at each live site |
 | `/services` | What we do |
 | `/about` | About the studio |
 | `/contact` | WhatsApp, email, and a box for writing a first message |
@@ -49,11 +49,17 @@ There is nothing to set in an `.env` file.
 **When a project goes live**, do all of this in `data/work.ts`:
 
 1. Give it a `slug`, `url`, `domain`, `picture` and `phonePicture`.
-2. Move it from `upcomingWork` to `liveWork`.
+2. Move it from `upcomingWork` to `liveSites`.
 3. Add it to `caseStudies`. The work page links to that page, so without an entry
    the link leads nowhere.
 
-Then update the number of live projects, which `app/work/page.tsx` says in words.
+One that only its own staff can open, like Brixa HMIS, gets `inUse` instead: who
+uses it, in a few words. It has no link and no page of its own, and its place on
+the home page is in `components/home/Work.tsx`.
+
+Then update how many are live and how many are on the way. That is said in words
+in `app/work/page.tsx` (twice), `app/about/page.tsx`, `components/home/SkyHero.tsx`
+and `components/home/Work.tsx`.
 
 `skyAt` in `lib/sun.ts` has to stay self-contained. The layout also puts its
 source in the page as a script, so that the right colours are there from the

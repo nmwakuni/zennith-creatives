@@ -9,7 +9,7 @@ import { cvcraft, workByTrade, type Project } from '@/data/work'
 export const metadata: Metadata = {
   title: 'Work',
   description:
-    'Two safari booking sites that are live, and six more projects for safari companies, hospitals, schools, hosts and job seekers.',
+    'Two safari booking sites and a hospital system that are in use today, and five more projects for safari companies, schools, hosts and job seekers.',
 }
 
 const link =
@@ -21,8 +21,8 @@ export default function WorkPage() {
       <main>
         <PageTop title="What we’ve built, and what’s next.">
           <p className="mt-12 max-w-[44ch] text-xl leading-snug sm:text-2xl sm:leading-snug">
-            Two of these are live and you can use them today. The other six are
-            still being built.
+            Three of these are in use today. The other five are still being
+            built.
           </p>
         </PageTop>
 
@@ -82,7 +82,9 @@ function ProjectEntry({ project }: { project: Project }) {
           </a>
         </p>
       ) : (
-        <p className="mt-2 text-lg text-[#596080]">Still being built</p>
+        <p className="mt-2 text-lg text-[#596080]">
+          {project.inUse ?? 'Still being built'}
+        </p>
       )}
     </article>
   )
