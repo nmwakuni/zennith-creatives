@@ -74,6 +74,11 @@
   --height: 0px;
 }
 
+/* The outline stands on the sky, which the text is the colour of. */
+.button:focus-visible {
+  outline-color: var(--ink);
+}
+
 /* A day from midnight to midnight. The thick part is daylight. */
 .day {
   appearance: none;

@@ -1,38 +1,15 @@
 'use client'
 
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { CastText } from '@/components/site/CastText'
+import { paint, sunAt, useMinute } from '@/components/site/LiveSky'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import styles from '@/components/site/sky.module.css'
 import { STUDIO } from '@/lib/constants'
-import { skyAt } from '@/lib/sun'
 import { cn } from '@/lib/utils'
 
-const MINUTE = 60_000
 const DAY = 1440
 const offset = STUDIO.utcOffsetMinutes
-
-const subscribe = (onChange: () => void) => {
-  const timer = setInterval(onChange, 5000)
-  return () => clearInterval(timer)
-}
-const currentMinute = () => Math.floor(Date.now() / MINUTE)
-const noMinuteYet = () => null
-
-const sunAt = (minute: number) =>
-  skyAt(minute * MINUTE, STUDIO.latitude, STUDIO.longitude)
-
-const paint = (vars: Record<string, string>) => {
-  for (const [name, value] of Object.entries(vars)) {
-    document.documentElement.style.setProperty(name, value)
-  }
-}
 
 const clock = (minuteOfDay: number) =>
   `${String(Math.floor(minuteOfDay / 60)).padStart(2, '0')}:${String(minuteOfDay % 60).padStart(2, '0')}`
@@ -54,7 +31,7 @@ function describe(time: string, altitude: number, azimuth: number, live: boolean
 }
 
 export function SkyHero() {
-  const now = useSyncExternalStore(subscribe, currentMinute, noMinuteYet)
+  const now = useMinute()
   const [chosen, setChosen] = useState<number | null>(null)
   const slider = useRef<HTMLInputElement>(null)
 
@@ -82,9 +59,6 @@ export function SkyHero() {
   useEffect(() => {
     if (sky) paint(sky.vars)
   }, [sky])
-
-  // The other pages have no slider, so leave them with the sky as it is now.
-  useEffect(() => () => paint(sunAt(currentMinute()).vars), [])
 
   const time = minuteOfDay === null ? null : clock(minuteOfDay)
 

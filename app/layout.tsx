@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Bowlby_One, Schibsted_Grotesk } from 'next/font/google'
 import './globals.css'
+import { LiveSky } from '@/components/site/LiveSky'
 import { SITE_CONFIG, STUDIO } from '@/lib/constants'
 import { skyAt } from '@/lib/sun'
 import { cn } from '@/lib/utils'
@@ -47,6 +48,7 @@ export default function RootLayout({
     >
       <body className="antialiased">
         <script dangerouslySetInnerHTML={{ __html: skyScript }} />
+        <LiveSky />
         {children}
       </body>
     </html>

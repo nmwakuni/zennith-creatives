@@ -42,14 +42,16 @@ There is nothing to set in an `.env` file.
 | Phone number, email, web address, menu links | `lib/constants.ts` |
 | Projects, and the pages about the live ones | `data/work.ts`, with pictures in `public/work` |
 | The words on a page | That page in `app/`, and `components/home` for the home page |
-| How the sun colours the page | `lib/sun.ts` |
+| How the sun colours the page | `lib/sun.ts`, kept up to date by `components/site/LiveSky.tsx` |
 | How shadows are drawn | `components/site/sky.module.css` |
 | Fonts | `app/layout.tsx` |
 
 **When a project goes live**, do all of this in `data/work.ts`:
 
 1. Give it a `slug`, `url`, `domain`, `picture` and `phonePicture`.
-2. Move it from `upcomingWork` to `liveSites`.
+2. Move it from `upcomingWork` to `liveSites`. CVCraft is not in that list, so
+   add it to `liveSites`, then take its `<article>` out of `UpcomingWork` in
+   `components/home/Work.tsx` and its `CvPages` out of `app/work/page.tsx`.
 3. Add it to `caseStudies`. The work page links to that page, so without an entry
    the link leads nowhere.
 
