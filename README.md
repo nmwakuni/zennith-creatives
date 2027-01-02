@@ -48,7 +48,9 @@ There is nothing to set in an `.env` file.
 
 **When a project goes live**, do all of this in `data/work.ts`:
 
-1. Give it a `slug`, `url`, `domain`, `picture` and `phonePicture`.
+1. Give it a `slug`, `url`, `domain`, `picture` and `phonePicture`. For the types
+   to allow that, take `: Project` off its name and end it with
+   `satisfies Project & { phonePicture: Picture }`, as `horizonHunt` does.
 2. Move it from `upcomingWork` to `liveSites`. CVCraft is not in that list, so
    add it to `liveSites`, then take its `<article>` out of `UpcomingWork` in
    `components/home/Work.tsx` and its `CvPages` out of `app/work/page.tsx`.
@@ -56,8 +58,9 @@ There is nothing to set in an `.env` file.
    the link leads nowhere.
 
 One that only its own staff can open, like Brixa HMIS, gets `inUse` instead: who
-uses it, in a few words. It has no link and no page of its own, and its place on
-the home page is in `components/home/Work.tsx`.
+uses it, in a few words. It has no link and no page of its own. Take it out of
+`upcomingWork`, and give it an `<article>` in `LiveWork` in
+`components/home/Work.tsx`, like the one Brixa HMIS has.
 
 Then update how many are live and how many are on the way. That is said in words
 in `app/work/page.tsx` (twice), `app/about/page.tsx`, `components/home/SkyHero.tsx`
