@@ -1,176 +1,79 @@
 # Zennith Creatives
 
-> The most beautiful web design and development agency website ever created.
+The website of Zennith Creatives, a software studio in Mombasa. It shows what we
+have built, says what we do, and lets people reach us on WhatsApp or by email.
 
-## 🎯 Overview
+The page is coloured by the sun over Mombasa. Its height and direction, worked
+out from the time of day, set the background, the text colour and the way the
+shadows fall. A slider on the home page moves it through the day.
 
-Zennith Creatives is an award-worthy agency website that pushes the boundaries of modern web design. Built with cutting-edge technologies and featuring stunning animations, 3D effects, and smooth interactions.
+## Pages
 
-## ✨ Features
+| Address | What is there |
+| --- | --- |
+| `/` | Who we are, and a selection of our work |
+| `/work` | Every project, grouped by trade. The live ones have links, or say who uses them, and the rest say "Still being built" |
+| `/work/horizon-hunt-safaris`, `/work/footloose-adventures` | A closer look at each live site |
+| `/services` | What we do |
+| `/about` | About the studio |
+| `/contact` | WhatsApp, email, and a box for writing a first message |
 
-- **Stunning 3D Hero Section** - WebGL-powered animated mesh gradient background
-- **Smooth Scrolling** - Butter-smooth scrolling experience with Lenis
-- **Advanced Animations** - GSAP and Framer Motion for 60fps animations
-- **Responsive Design** - Mobile-first, optimized for all devices
-- **Dark Mode First** - Beautiful dark theme with vibrant gradients
-- **Performance Optimized** - Built for speed with Next.js 15
-- **SEO Optimized** - Comprehensive meta tags and structured data
-- **Accessible** - WCAG AA compliant with keyboard navigation
+Every page is built ahead of time, so there is no database or server code. The
+message box opens WhatsApp or the visitor's email app with the text filled in.
+Nothing is sent until they press send there.
 
-## 🛠️ Tech Stack
+## Running it
 
-### Core
-
-- **Next.js 15** - React framework with App Router
-- **React 19** - Latest React features
-- **TypeScript** - Type-safe development
-- **Tailwind CSS 4** - Utility-first styling
-
-### Animation & 3D
-
-- **Framer Motion** - Page transitions and component animations
-- **GSAP** - Advanced scroll animations
-- **Lenis** - Smooth scroll implementation
-- **React Three Fiber** - 3D graphics with Three.js
-- **@react-three/drei** - Useful helpers for R3F
-
-### UI & Icons
-
-- **Lucide React** - Beautiful icon system
-- **Canvas Confetti** - Celebration effects
-
-### Development
-
-- **ESLint** - Code linting
-- **TypeScript Strict Mode** - Enhanced type safety
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-
-### Installation
+It needs Node.js 20.9 or newer.
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
+npm run dev      # http://localhost:3000
+npm run build    # also checks the types
+npm start        # serves the last build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+There is nothing to set in an `.env` file.
 
-## 📁 Project Structure
+## Changing things
 
-```
-zennith-creatives/
-├── app/                    # Next.js app directory
-│   ├── about/             # About page
-│   ├── contact/           # Contact page
-│   ├── services/          # Services page
-│   ├── work/              # Portfolio pages
-│   ├── layout.tsx         # Root layout
-│   ├── page.tsx           # Home page
-│   └── globals.css        # Global styles
-├── components/            # React components
-│   ├── 3d/               # Three.js components
-│   ├── animations/        # Animation components
-│   ├── common/            # Shared components
-│   ├── home/              # Home page sections
-│   ├── navigation/        # Header & Footer
-│   ├── ui/                # UI components
-│   └── work/              # Portfolio components
-├── data/                  # Static data
-│   ├── projects.ts        # Project data
-│   └── testimonials.ts    # Testimonial data
-├── lib/                   # Utility functions
-│   ├── animations.ts      # Animation variants
-│   ├── constants.ts       # App constants
-│   └── utils.ts           # Helper functions
-├── public/                # Static assets
-└── types/                 # TypeScript types
-```
+| To change | Edit |
+| --- | --- |
+| Phone number, email, web address, menu links | `lib/constants.ts` |
+| Projects, and the pages about the live ones | `data/work.ts`, with pictures in `public/work` |
+| The words on a page | That page in `app/`, and `components/home` for the home page |
+| How the sun colours the page | `lib/sun.ts`, kept up to date by `components/site/LiveSky.tsx` |
+| How shadows are drawn | `components/site/sky.module.css` |
+| Fonts | `app/layout.tsx` |
 
-## 🎨 Design System
+**When a project goes live**, do all of this in `data/work.ts`:
 
-### Colors
+1. Give it a `slug`, `url`, `domain`, `picture` and `phonePicture`. For the types
+   to allow that, take `: Project` off its name and end it with
+   `satisfies Project & { phonePicture: Picture }`, as `horizonHunt` does.
+2. Move it from `upcomingWork` to `liveSites`. CVCraft is not in that list, so
+   add it to `liveSites`, then take its `<article>` out of `UpcomingWork` in
+   `components/home/Work.tsx` and its `CvPages` out of `app/work/page.tsx`.
+3. Add it to `caseStudies`. The work page links to that page, so without an entry
+   the link leads nowhere.
 
-- **Primary Gradient**: Electric Blue (#00d4ff) → Violet (#8b5cf6)
-- **Secondary**: Neon Green (#00ff88)
-- **Accent**: Hot Pink (#ff0080)
-- **Background**: Deep Black (#0a0a0a)
+One that only its own staff can open, like Brixa HMIS, gets `inUse` instead: who
+uses it, in a few words. It has no link and no page of its own. Take it out of
+`upcomingWork`, and give it an `<article>` in `LiveWork` in
+`components/home/Work.tsx`, like the one Brixa HMIS has.
 
-### Typography
+Then update how many are live and how many are on the way. That is said in words
+in `app/work/page.tsx` (twice), `app/about/page.tsx`, `components/home/SkyHero.tsx`
+and `components/home/Work.tsx`.
 
-- **Font**: Inter Variable
-- **Headings**: 900 weight, fluid sizing
-- **Body**: 400-500 weight, 1.6 line height
+`skyAt` in `lib/sun.ts` has to stay self-contained. The layout also puts its
+source in the page as a script, so that the right colours are there from the
+first paint.
 
-## 📄 Pages
+## Built with
 
-- **Home** (`/`) - Hero, Featured Work, Services, Testimonials
-- **Work** (`/work`) - Filterable project portfolio
-- **Project** (`/work/[slug]`) - Individual case studies
-- **Services** (`/services`) - Service offerings
-- **About** (`/about`) - Company story and values
-- **Contact** (`/contact`) - Contact form and information
+Next.js 16, React 19, TypeScript and Tailwind CSS 3.
 
-## 🎬 Key Animations
-
-- **Text Reveal** - Character-by-character fade in with blur
-- **Scroll Triggers** - Elements animate into view on scroll
-- **Hover Effects** - Magnetic buttons and card interactions
-- **Page Transitions** - Smooth navigation between pages
-- **3D Mesh Gradient** - Animated background shapes
-
-## 🌐 Performance
-
-- Lighthouse Performance: 95+
-- First Contentful Paint: <1.5s
-- Time to Interactive: <3s
-- Fully optimized images
-- Code splitting and lazy loading
-
-## ♿ Accessibility
-
-- Semantic HTML
-- ARIA labels
-- Keyboard navigation
-- Focus indicators
-- Respects `prefers-reduced-motion`
-- WCAG AA color contrast
-
-## 📱 Responsive Breakpoints
-
-- `xs`: 475px
-- `sm`: 640px
-- `md`: 768px
-- `lg`: 1024px
-- `xl`: 1280px
-- `2xl`: 1536px
-
-## 🤝 Contributing
-
-This is a showcase project. Feel free to fork and use as inspiration for your own projects!
-
-## 📝 License
+## License
 
 ISC
-
-## 🎉 Acknowledgments
-
-Built with passion by the Zennith Creatives team. Pushing the boundaries of what's possible on the web.
-
----
-
-**Created**: November 14, 2025
-**Status**: 🚀 Ready to Launch

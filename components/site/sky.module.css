@@ -1,0 +1,122 @@
+.sky {
+  background: var(--ground);
+  color: var(--ink);
+  overflow: hidden;
+  --tone: var(--shade);
+}
+
+/*
+ * A flat rectangle standing --height off the page. Its shadow is the outline of
+ * the rectangle and its copy at the far end of the shadow, worked out for
+ * whichever way the sun throws it. 5 is the longest reach lib/sun.ts gives.
+ */
+.cast {
+  position: relative;
+  isolation: isolate;
+}
+
+.cast::before {
+  --pad: calc(var(--height) * 5);
+  --far-x: calc(100% - var(--pad));
+  --far-y: calc(100% - var(--pad));
+  --dx: calc(var(--sx) * var(--height));
+  --dy: calc(var(--sy) * var(--height));
+  /* Each is 1 when the shadow falls that way, otherwise 0. */
+  --west: clamp(0, var(--sx) * -9999, 1);
+  --east: clamp(0, var(--sx) * 9999, 1);
+  --north: clamp(0, var(--sy) * -9999, 1);
+  --south: clamp(0, var(--sy) * 9999, 1);
+  --left: calc(var(--pad) + var(--west) * var(--dx));
+  --right: calc(var(--far-x) + var(--east) * var(--dx));
+  --top: calc(var(--pad) + var(--north) * var(--dy));
+  --bottom: calc(var(--far-y) + var(--south) * var(--dy));
+
+  content: '';
+  position: absolute;
+  inset: calc(var(--pad) * -1);
+  z-index: -1;
+  background: var(
+    --tone,
+    color-mix(in srgb, #c3cede calc(var(--light) * 100%), #fff)
+  );
+  clip-path: polygon(
+    calc(var(--pad) + var(--north) * var(--dx)) var(--top),
+    calc(var(--far-x) + var(--north) * var(--dx)) var(--top),
+    var(--right) calc(var(--pad) + var(--east) * var(--dy)),
+    var(--right) calc(var(--far-y) + var(--east) * var(--dy)),
+    calc(var(--far-x) + var(--south) * var(--dx)) var(--bottom),
+    calc(var(--pad) + var(--south) * var(--dx)) var(--bottom),
+    var(--left) calc(var(--far-y) + var(--west) * var(--dy)),
+    var(--left) calc(var(--pad) + var(--west) * var(--dy))
+  );
+  pointer-events: none;
+}
+
+/* A slab that sinks to the page when pressed. Only for use on the sky. */
+.button {
+  composes: cast;
+  --height: 5px;
+  display: inline-block;
+  padding: 0.85em 1.3em;
+  color: var(--ground);
+}
+
+/* The face is its own layer, because the shadow would cover a background. */
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+}
+
+.button:active {
+  --height: 0px;
+}
+
+/* The outline stands on the sky, which the text is the colour of. */
+.button:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* A day from midnight to midnight. The thick part is daylight. */
+.day {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px
+      no-repeat,
+    linear-gradient(
+        90deg,
+        transparent var(--rise),
+        currentColor var(--rise) var(--set),
+        transparent var(--set)
+      )
+      center / 100% 8px no-repeat;
+  color: inherit;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.day:active {
+  cursor: grabbing;
+}
+
+.day::-webkit-slider-thumb {
+  appearance: none;
+  width: 34px;
+  height: 34px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ground);
+}
+
+.day::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ground);
+}

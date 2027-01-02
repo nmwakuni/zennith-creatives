@@ -1,77 +1,91 @@
-'use client'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { CvPages } from '@/components/home/Work'
+import { CastPicture } from '@/components/site/CastPicture'
+import { PageTop } from '@/components/site/PageTop'
+import { SiteFooter } from '@/components/site/SiteFooter'
+import { cvcraft, workByTrade, type Project } from '@/data/work'
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { projects } from '@/data/projects'
-import { ProjectCard } from '@/components/work/ProjectCard'
-import { ProjectFilter } from '@/components/work/ProjectFilter'
+export const metadata: Metadata = {
+  title: 'Work',
+  description:
+    'Two safari booking sites and a hospital system that are in use today, and five more projects for safari companies, schools, hosts and job seekers.',
+}
+
+const link =
+  'inline-block py-1 font-medium underline decoration-2 underline-offset-4 hover:decoration-4'
 
 export default function WorkPage() {
-  const [activeCategory, setActiveCategory] = useState('All')
-
-  const categories = [
-    'All',
-    ...Array.from(new Set(projects.map((p) => p.category))).map(
-      (cat) => cat.charAt(0).toUpperCase() + cat.slice(1)
-    ),
-  ]
-
-  const filteredProjects =
-    activeCategory === 'All'
-      ? projects
-      : projects.filter(
-          (p) => p.category.toLowerCase() === activeCategory.toLowerCase()
-        )
-
   return (
-    <div className="min-h-screen pt-32 pb-20">
-      <div className="container mx-auto px-6">
-        {/* Page Header */}
-        <motion.div
-          className="max-w-4xl mx-auto text-center mb-20"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <h1 className="text-6xl md:text-7xl font-black mb-6 tracking-tight">
-            Our <span className="gradient-text">Work</span>
-          </h1>
-          <p className="text-xl text-text-gray leading-relaxed">
-            A showcase of our finest projects, each crafted with passion,
-            precision, and purpose.
+    <>
+      <main>
+        <PageTop title="What we’ve built, and what’s next.">
+          <p className="mt-12 max-w-[44ch] text-xl leading-snug sm:text-2xl sm:leading-snug">
+            Three of these are in use today. The other five are still being
+            built.
           </p>
-        </motion.div>
+        </PageTop>
 
-        {/* Filter */}
-        <ProjectFilter
-          categories={categories}
-          activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
-        />
-
-        {/* Projects Grid */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-5"
-          layout
-        >
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        <div className="overflow-hidden px-5 py-24 sm:px-10 lg:px-14 lg:py-36">
+          {workByTrade.map(({ trade, projects }) => (
+            <section
+              key={trade}
+              className="mt-28 grid gap-x-16 gap-y-10 first:mt-0 lg:mt-40 lg:grid-cols-[4fr_8fr]"
+            >
+              <h2 className="font-display text-[clamp(1.9rem,3vw,2.9rem)] leading-[1.05] [word-spacing:-0.1em] lg:sticky lg:top-12 lg:self-start">
+                {trade}
+              </h2>
+              <ul className="grid gap-y-20 lg:gap-y-28">
+                {projects.map((project) => (
+                  <li key={project.name}>
+                    <ProjectEntry project={project} />
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </motion.div>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  )
+}
 
-        {/* Empty State */}
-        {filteredProjects.length === 0 && (
-          <motion.div
-            className="text-center py-20"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+function ProjectEntry({ project }: { project: Project }) {
+  return (
+    <article>
+      {project.picture && (
+        <CastPicture
+          picture={project.picture}
+          sizes="(min-width: 1024px) 62vw, 100vw"
+          outlined={!project.url}
+          className="mb-9 [--height:7px]"
+        />
+      )}
+      {project === cvcraft && <CvPages className="mb-9 max-w-xl" />}
+      <h3 className="text-2xl font-bold sm:text-3xl">{project.name}</h3>
+      <p className="mt-2 max-w-[52ch] text-lg leading-relaxed">
+        {project.summary}
+      </p>
+      {project.url ? (
+        <p className="mt-2 flex flex-wrap gap-x-8 text-lg">
+          <Link href={`/work/${project.slug}`} className={link}>
+            How {project.name} works
+          </Link>
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={link}
           >
-            <p className="text-xl text-text-muted">
-              No projects found in this category.
-            </p>
-          </motion.div>
-        )}
-      </div>
-    </div>
+            {project.domain}
+          </a>
+        </p>
+      ) : (
+        <p className="mt-2 text-lg text-[#596080]">
+          {project.inUse ?? 'Still being built'}
+        </p>
+      )}
+    </article>
   )
 }
